@@ -1,0 +1,114 @@
+version: 2
+
+models:
+  - name: dim_customer
+    description: "Customer dimension containing customer details and preferred address."
+    columns:
+      - name: customer_id
+        tests:
+          - unique
+          - not_null
+      - name: customer_key
+        tests:
+          - unique
+          - not_null
+
+  - name: dim_category
+    description: "Product category dimension."
+    columns:
+      - name: category_id
+        tests:
+          - unique
+          - not_null
+
+  - name: dim_product
+    description: "Product dimension containing pricing and profitability information."
+    columns:
+      - name: product_id
+        tests:
+          - unique
+          - not_null
+      - name: product_key
+        tests:
+          - unique
+          - not_null
+
+  - name: dim_date
+    description: "Calendar dimension for analysing retail transactions by date."
+    columns:
+      - name: date_key
+        tests:
+          - unique
+          - not_null
+
+  - name: fact_orders
+    description: "Order-level transactional fact table."
+    columns:
+      - name: order_id
+        tests:
+          - unique
+          - not_null
+      - name: customer_key
+        tests:
+          - relationships:
+              arguments:
+                to: ref('dim_customer')
+                field: customer_key
+      - name: date_key
+        tests:
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_key
+
+  - name: fact_order_items
+    description: "Order item-level transactional fact table."
+    columns:
+      - name: order_item_id
+        tests:
+          - unique
+          - not_null
+      - name: order_key
+        tests:
+          - relationships:
+              arguments:
+                to: ref('fact_orders')
+                field: order_key
+      - name: product_key
+        tests:
+          - relationships:
+              arguments:
+                to: ref('dim_product')
+                field: product_key
+      - name: customer_key
+        tests:
+          - relationships:
+              arguments:
+                to: ref('dim_customer')
+                field: customer_key
+      - name: date_key
+        tests:
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_key
+
+  - name: fact_payments
+    description: "Payment-level transactional fact table."
+    columns:
+      - name: payment_id
+        tests:
+          - unique
+          - not_null
+      - name: order_key
+        tests:
+          - relationships:
+              arguments:
+                to: ref('fact_orders')
+                field: order_key
+      - name: customer_key
+        tests:
+          - relationships:
+              arguments:
+                to: ref('dim_customer')
+                field: customer_key

@@ -21,3 +21,5 @@ dbt_project/online_retail_dbt/dbt_packages/
 # IDE settings
 .vscode/
 !.env.example
+
+dbt_project/logs/

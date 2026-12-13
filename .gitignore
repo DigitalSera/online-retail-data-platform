@@ -1,0 +1,23 @@
+# Environment variables and secrets
+.env
+.env.*
+
+# Python virtual environment
+venv/
+.venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Logs
+logs/*.log
+
+# dbt generated files
+dbt_project/online_retail_dbt/target/
+dbt_project/online_retail_dbt/logs/
+dbt_project/online_retail_dbt/dbt_packages/
+
+# IDE settings
+.vscode/
+!.env.example

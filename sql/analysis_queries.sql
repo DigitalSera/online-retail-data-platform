@@ -16,6 +16,8 @@ SELECT
 FROM monthly_revenue
 ORDER BY month;
 
+-- Interpretation: Monthly revenue generally increased from January to October 2026, with October recording the highest revenue before a decline in November.
+
 -- top 5 products per category
 WITH product_revenue AS (
     SELECT
@@ -47,12 +49,14 @@ FROM ranked_products
 WHERE product_rank <= 5
 ORDER BY category_name, product_rank;
 
+-- Interpretation: Smart Watch generated the highest revenue among the leading products across categories, followed by Blender.
+
 -- customer lifetime value and segmentation
 WITH customer_value AS (
     SELECT
         c.customer_id,
         c.full_name,
-        COUNT(o.order_id) AS total_orders,-
+        COUNT(o.order_id) AS total_orders,
         SUM(o.total_amount) AS lifetime_value
     FROM analytics.dim_customer c
     JOIN analytics.fact_orders o
@@ -82,6 +86,8 @@ SELECT
     END AS tier_name
 FROM customer_tiers
 ORDER BY lifetime_value DESC;
+
+-- Interpretation: Platinum customers recorded the highest average lifetime value (₦381,353.08), while Bronze customers recorded the lowest (₦77,949.48).
 
 -- new versus returning customers by month
 WITH customer_first_purchase AS (
@@ -115,6 +121,8 @@ SELECT
 FROM monthly_customer_activity
 GROUP BY month
 ORDER BY month;
+
+-- Interpretation: Returning customer activity exceeded new customer activity from April onward, reaching its highest level in October with 101 returning customers.
 
 -- payment success rate by payment method
 
@@ -152,3 +160,4 @@ GROUP BY payment_method
 
 ORDER BY success_rate_percentage DESC;
 
+-- Interpretation: Pay on delivery recorded the highest payment success rate (79.55%), while card payments recorded the lowest (75.26%).

@@ -268,7 +268,7 @@ The analysis covers:
 
 1. Monthly revenue trends and month-over-month changes using Common Table Expressions and `LAG()`.
 2. Top five products by revenue within each category using window functions.
-3. Customer lifetime value and customer segmentation into Gold, Silver and Bronze tiers.
+3. Customer lifetime value and customer segmentation into Platinum, Gold, Silver and Bronze tiers.
 4. Payment success rates across payment methods.
 5. Monthly comparison of new and returning customers.
 
